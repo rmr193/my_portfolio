@@ -1,0 +1,265 @@
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr clamp(380px, 26vw, 600px) 1fr;
+  background: var(--clr-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* LEFT */
+.hero__left {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  padding: 0 3rem 0 4rem;
+  padding-top: 80px;
+}
+
+.hero__left-content {
+  max-width: 340px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero__greeting {
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--clr-text);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.5rem;
+}
+
+.hero__dot {
+  color: var(--clr-beige);
+}
+
+.hero__name-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.hero__dash {
+  color: var(--clr-beige);
+  font-size: 1.5rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.hero__name {
+  color: var(--clr-beige);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.hero__role {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  margin-bottom: 2rem;
+  letter-spacing: 0.01em;
+}
+
+.hero__btn {
+  font-size: 0.9rem;
+}
+
+/* CENTER */
+.hero__center {
+  background: var(--clr-beige-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  /* overflow: hidden removed to allow image to spill out */
+  z-index: 1;
+  /* relative to hero to ensure it sits properly */
+}
+
+
+
+.hero__img-wrapper {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 5;
+}
+
+.hero__img {
+  width: 360%;
+  /* Massive scale to fill the space out to the left and right */
+  max-width: none;
+  min-width: 1400px;
+  height: auto;
+  display: block;
+  object-position: bottom center;
+  pointer-events: none;
+  transform: translateY(120px);
+  /* Pushes the image downward to hide the transparent bottom padding */
+}
+
+/* RIGHT */
+.hero__right {
+  background: transparent;
+  display: flex;
+  align-items: center;
+  padding: 0 4rem 0 3rem;
+  padding-top: 80px;
+}
+
+.hero__right-content {
+  max-width: 300px;
+  position: relative;
+  z-index: 10;
+}
+
+.hero__bio {
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  font-weight: 300;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: none;
+  border: none;
+  color: var(--clr-text);
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  padding: 0;
+  transition: gap var(--transition), color var(--transition);
+  letter-spacing: 0.01em;
+}
+
+.hero__cta svg {
+  transition: transform var(--transition);
+}
+
+.hero__cta:hover {
+  color: var(--clr-beige);
+  gap: 1.25rem;
+}
+
+.hero__cta:hover svg {
+  transform: translateX(4px);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero__left-content {
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.hero__right-content {
+  animation: fadeInUp 0.8s 0.2s ease both;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .hero {
+    grid-template-columns: 1fr 340px 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 1fr 300px 1fr;
+  }
+
+  .hero__left {
+    padding: 0 2rem 0 2rem;
+    padding-top: 80px;
+  }
+
+  .hero__right {
+    padding: 0 2rem 0 2rem;
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    min-height: 100dvh;
+  }
+
+  .hero__left {
+    order: 2;
+    padding: 3rem 2rem 2rem;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero__left-content {
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__name-row {
+    justify-content: center;
+  }
+
+  .hero__center {
+    order: 1;
+    height: 48vh;
+    min-height: 300px;
+    margin-top: -100px;
+  }
+
+  .hero__img {
+    width: 150%;
+    min-width: 380px;
+    max-width: 600px;
+    height: auto;
+    object-position: bottom center;
+    transform: translateY(40px);
+  }
+
+  .hero__right {
+    order: 3;
+    padding: 2rem 2rem 4rem;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .hero__right-content {
+    max-width: 100%;
+  }
+
+  .hero__cta {
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,121 @@
+/* ============================================
+   SKILLS SECTION
+   ============================================ */
+.skills {
+  background: var(--clr-darker);
+  padding: 5rem 0 5rem;
+}
+
+.skills__header {
+  text-align: center;
+  padding: 0 4rem;
+}
+
+.skills__track {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 0;
+  position: relative;
+}
+
+.skills__track-line {
+  width: 3px;
+  background: linear-gradient(to bottom, transparent, var(--clr-beige) 20%, var(--clr-beige) 80%, transparent);
+  position: relative;
+  flex-shrink: 0;
+  margin: 1rem 0;
+  opacity: 0.5;
+}
+
+.skills__track-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--clr-beige);
+  border: 3px solid var(--clr-darker);
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  padding: 0 2rem;
+  flex: 1;
+}
+
+.skills__card {
+  background: var(--clr-card);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: var(--radius);
+  padding: 1.5rem 1.75rem;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.skills__card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200, 169, 110, 0.25);
+}
+
+.skills__card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.skills__card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  letter-spacing: -0.01em;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--clr-star);
+}
+
+.stars__value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--clr-text-muted);
+  margin-left: 4px;
+}
+
+
+.skills__card-desc {
+  font-size: 0.875rem;
+  color: var(--clr-text-muted);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+@media (max-width: 768px) {
+  .skills {
+    padding: 4rem 0;
+  }
+
+  .skills__track-line {
+    display: none;
+  }
+
+  .skills__grid {
+    grid-template-columns: 1fr;
+    padding: 0 1.5rem;
+  }
+
+  .skills__header {
+    padding: 0 1.5rem;
+  }
+}
